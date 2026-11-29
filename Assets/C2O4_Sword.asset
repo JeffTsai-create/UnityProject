@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0956a8f3c374414592610972769be0d, type: 3}
+  m_Name: C2O4_Sword
+  m_EditorClassIdentifier: Assembly-CSharp::SwordData
+  swordId: C2O4_SWORD
+  swordName: "\u8349\u9178\u6839\u528D"
+  anion: 3
+  playerSprite: {fileID: 0}
+  icon: {fileID: 6096644046843061508, guid: 7c607cd0dfd1c4a9c86d22f18cd36548, type: 3}
+  swingClip: {fileID: 7400000, guid: f7479f4605c354148bbac1d62495eac9, type: 2}

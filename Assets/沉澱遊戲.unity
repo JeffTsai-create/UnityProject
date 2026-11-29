@@ -62133,6 +62133,56 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1503361731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1503361733}
+  - component: {fileID: 1503361732}
+  m_Layer: 0
+  m_Name: SwordSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1503361732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503361731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb35193e13a447d1b3eac84c480e31a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwordInventory
+  allSwords:
+  - {fileID: 11400000, guid: 24082a6a121b64962944d5a368b7ade1, type: 2}
+  - {fileID: 11400000, guid: f57c7c366f1f44ca7871052758fcce74, type: 2}
+  - {fileID: 11400000, guid: 429f923aae51847beb94e8cb74bebd4b, type: 2}
+  - {fileID: 11400000, guid: 83558dd9e299a46b0b5a2e5159fdd546, type: 2}
+  startingSword: {fileID: 11400000, guid: f57c7c366f1f44ca7871052758fcce74, type: 2}
+--- !u!4 &1503361733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503361731}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.0234, y: 4.2294, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1586441263
 GameObject:
   m_ObjectHideFlags: 0
@@ -64338,9 +64388,12 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
-  attackDamage: 2
-  animator: {fileID: 1722047587}
   cooldown: 1
+  attackDamage: 2
+  inventory: {fileID: 1503361732}
+  reactionTable: {fileID: 11400000, guid: 79c186f16bb4fe742bc7a1a713300bb1, type: 2}
+  animator: {fileID: 1722047587}
+  defaultSwingClip: {fileID: 7400000, guid: d6ed9215f5aef4dfcb22a8a2a453d616, type: 2}
 --- !u!1 &2101770244
 GameObject:
   m_ObjectHideFlags: 0
@@ -64523,3 +64576,4 @@ SceneRoots:
   - {fileID: 787978443}
   - {fileID: 586181920}
   - {fileID: 1589603178}
+  - {fileID: 1503361733}
