@@ -10475,7 +10475,7 @@ Transform:
   m_GameObject: {fileID: 830266906}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.131, y: -0.016, z: 0}
+  m_LocalPosition: {x: 0.16, y: 0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10596,7 +10596,7 @@ Transform:
   m_GameObject: {fileID: 870164690}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.79, y: 13.24, z: 0}
+  m_LocalPosition: {x: 5.77, y: 4.55, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10614,8 +10614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae4292d591db4ff45a390b2a4b68cdc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
-  damage: 1
-  knockbackForce: 10
+  damage: 5
+  knockbackForce: 8
   knockbackDuration: 0.2
 --- !u!50 &870164695
 Rigidbody2D:
@@ -10693,8 +10693,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91c3bb8a011a7f7468d730efc3fc7f37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Movement
-  normalSpeed: 2
-  lungeSpeed: 5
+  normalSpeed: 1
+  lungeSpeed: 4
   attackRange: 2
   lungeDuration: 0.5
 --- !u!58 &870164698
@@ -10746,7 +10746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
   currentHealth: 10
-  maxHealth: 10
+  maxHealth: 20
   slider: {fileID: 361078696}
 --- !u!1 &948940605 stripped
 GameObject:
@@ -13361,7 +13361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Combat
   attackPoint: {fileID: 830266907}
-  attackRange: 1
+  attackRange: 1.5
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
