@@ -123,12 +123,12 @@ TextureImporter:
       name: BeAttack_0007_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 11
-        width: 73
-        height: 62
-      alignment: 9
-      pivot: {x: 0.46147966, y: 0.47342336}
+        x: 0
+        y: 0
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -137,138 +137,6 @@ TextureImporter:
       bones: []
       spriteID: aa1a609e49bd037a0800000000000000
       internalID: -6399373637882306134
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_1
-      rect:
-        serializedVersion: 2
-        x: 36
-        y: 66
-        width: 39
-        height: 8
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 78223c200c841d8b0800000000000000
-      internalID: -5129238511081020793
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_2
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 58
-        width: 21
-        height: 9
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 38e5e3e3048eaf010800000000000000
-      internalID: 1223545611404336771
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_3
-      rect:
-        serializedVersion: 2
-        x: 9
-        y: 13
-        width: 56
-        height: 52
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a32e4447f7aa1a0b0800000000000000
-      internalID: -5719102587395579334
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_4
-      rect:
-        serializedVersion: 2
-        x: 59
-        y: 51
-        width: 16
-        height: 8
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 79efb1137eff0a490800000000000000
-      internalID: -7736902791396065641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_5
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 26
-        width: 12
-        height: 26
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bcab137049a56b210800000000000000
-      internalID: 1348364730266401483
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BeAttack_0007_6
-      rect:
-        serializedVersion: 2
-        x: 8
-        y: 26
-        width: 7
-        height: 14
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 45b53c2b356e7a520800000000000000
-      internalID: 2713390547669834580
       vertices: []
       indices: 
       edges: []
@@ -285,15 +153,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":80.0,"y":80.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       BeAttack_0007_0: -6399373637882306134
-      BeAttack_0007_1: -5129238511081020793
-      BeAttack_0007_2: 1223545611404336771
-      BeAttack_0007_3: -5719102587395579334
-      BeAttack_0007_4: -7736902791396065641
-      BeAttack_0007_5: 1348364730266401483
-      BeAttack_0007_6: 2713390547669834580
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
