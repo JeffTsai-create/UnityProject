@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7163c6fee3625ba4cac40525a1a5b9c9, type: 3}
+  m_Name: New Reaction Table
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionTable
+  entries:
+  - cation: 0
+    anion: 0
+    solubility: 0
+    note: 
+  - cation: 0
+    anion: 1
+    solubility: 0
+    note: 
+  - cation: 0
+    anion: 2
+    solubility: 0
+    note: 
+  - cation: 0
+    anion: 3
+    solubility: 0
+    note: 
+  - cation: 1
+    anion: 0
+    solubility: 0
+    note: 
+  - cation: 1
+    anion: 1
+    solubility: 1
+    note: 
+  - cation: 1
+    anion: 2
+    solubility: 1
+    note: 
+  - cation: 1
+    anion: 3
+    solubility: 0
+    note: 
+  - cation: 2
+    anion: 0
+    solubility: 0
+    note: 
+  - cation: 2
+    anion: 1
+    solubility: 0
+    note: 
+  - cation: 2
+    anion: 2
+    solubility: 1
+    note: 
+  - cation: 2
+    anion: 3
+    solubility: 1
+    note: 
+  - cation: 3
+    anion: 0
+    solubility: 0
+    note: 
+  - cation: 3
+    anion: 1
+    solubility: 0
+    note: 
+  - cation: 3
+    anion: 2
+    solubility: 1
+    note: 
+  - cation: 3
+    anion: 3
+    solubility: 1
+    note: 
+  - cation: 4
+    anion: 0
+    solubility: 0
+    note: 
+  - cation: 4
+    anion: 1
+    solubility: 0
+    note: 
+  - cation: 4
+    anion: 2
+    solubility: 1
+    note: 
+  - cation: 4
+    anion: 3
+    solubility: 1
+    note: 
+  - cation: 0
+    anion: 4
+    solubility: 0
+    note: 
+  - cation: 1
+    anion: 4
+    solubility: 1
+    note: 
+  - cation: 2
+    anion: 4
+    solubility: 1
+    note: 
+  - cation: 4
+    anion: 4
+    solubility: 1
+    note: 
+  - cation: 5
+    anion: 4
+    solubility: 1
+    note: 
+  - cation: 5
+    anion: 3
+    solubility: 1
+    note: 
+  - cation: 5
+    anion: 2
+    solubility: 0
+    note: 
+  - cation: 5
+    anion: 1
+    solubility: 1
+    note: 
+  - cation: 5
+    anion: 0
+    solubility: 1
+    note: 
+  solubleMultiplier: 2.5
+  insolubleMultiplier: 0.5
