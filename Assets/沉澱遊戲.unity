@@ -60834,7 +60834,7 @@ Transform:
   m_GameObject: {fileID: 830266906}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.131, y: -0.016, z: 0}
+  m_LocalPosition: {x: 0.27, y: -0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61238,7 +61238,7 @@ Transform:
   m_GameObject: {fileID: 961166668}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -0.51, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -63743,7 +63743,7 @@ Transform:
   m_GameObject: {fileID: 1722047584}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.51, y: 0, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -63815,7 +63815,7 @@ MonoBehaviour:
   FacingDirection: 1
   animator: {fileID: 1722047587}
   playerCombat: {fileID: 1722047592}
-  attackPoint: {fileID: 0}
+  attackPoint: {fileID: 830266907}
 --- !u!61 &1722047590
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -63890,7 +63890,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Combat
   attackPoint: {fileID: 830266907}
-  attackRange: 2
+  attackRange: 1.3
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -64029,7 +64029,7 @@ Transform:
   m_GameObject: {fileID: 2101770244}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -0.51, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
