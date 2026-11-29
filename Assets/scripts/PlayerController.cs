@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public Player_Combat playerCombat;
     private SpriteRenderer spriteRenderer;
     private bool isKnockedBack = false;
+    public Transform attackPoint;
     void Start()
     {
         // 程式執行時自動抓取物件上的 Rigidbody 2D 元件
@@ -34,6 +35,13 @@ public class PlayerController : MonoBehaviour
             FacingDirection = 1;
         else if (movement.x < 0)
             FacingDirection = -1;
+            // --- 新增：讓 attackPoint 跟著 FacingDirection 左右切換 ---
+        if (attackPoint != null)
+        {
+            Vector3 pos = attackPoint.localPosition;
+            pos.x = Mathf.Abs(pos.x) * FacingDirection;
+            attackPoint.localPosition = pos;
+        }
 
         bool isRunning = movement.sqrMagnitude > 0.01f;
 
