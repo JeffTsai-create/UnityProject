@@ -60971,6 +60971,7 @@ GameObject:
   - component: {fileID: 870164698}
   - component: {fileID: 870164697}
   - component: {fileID: 870164699}
+  - component: {fileID: 870164700}
   m_Layer: 6
   m_Name: Slime_H+ (1)_0
   m_TagString: Untagged
@@ -61218,9 +61219,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67168269c76764fa28090996a4cded4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
-  currentHealth: 10
-  maxHealth: 10
+  currentHealth: 2
+  maxHealth: 2
   slider: {fileID: 361078696}
+--- !u!114 &870164700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870164690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479ad9716c39d4b4baf21ddae7581486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  swordToDrop: {fileID: 11400000, guid: 83558dd9e299a46b0b5a2e5159fdd546, type: 2}
+  pickupPrefab: {fileID: 244624294524223853, guid: 9c39305c8e63a4677ae501d3654c41d1, type: 3}
+  dropChance: 1
+  inventory: {fileID: 0}
 --- !u!1 &948940605 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3927794805860269151, guid: 4473eed2a117118499f0ecb4eb0d3312, type: 3}
@@ -63821,6 +63838,7 @@ GameObject:
   - component: {fileID: 1589603183}
   - component: {fileID: 1589603182}
   - component: {fileID: 1589603181}
+  - component: {fileID: 1589603185}
   m_Layer: 6
   m_Name: Be_0
   m_TagString: Untagged
@@ -64070,6 +64088,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1589603185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589603175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479ad9716c39d4b4baf21ddae7581486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
+  swordToDrop: {fileID: 11400000, guid: 24082a6a121b64962944d5a368b7ade1, type: 2}
+  pickupPrefab: {fileID: 244624294524223853, guid: 9c39305c8e63a4677ae501d3654c41d1, type: 3}
+  dropChance: 1
+  inventory: {fileID: 0}
 --- !u!1 &1721462380
 GameObject:
   m_ObjectHideFlags: 0
