@@ -25,9 +25,11 @@ public class SwordPickup : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         if (inventory == null || sword == null) return;
-
+        Debug.Log($"[撿劍] 碰到 {other.name}，Tag: {other.tag}");
+        // 以下維持原本程式碼
         inventory.Unlock(sword);
         Debug.Log($"[撿劍] 獲得 {sword.swordName}");
         Destroy(gameObject);
+        
     }
 }
