@@ -16,118 +16,167 @@ MonoBehaviour:
   - cation: 0
     anion: 0
     solubility: 0
+    product: 
     note: 
   - cation: 0
     anion: 1
     solubility: 0
+    product: 
     note: 
   - cation: 0
     anion: 2
     solubility: 0
+    product: 
     note: 
   - cation: 0
     anion: 3
     solubility: 0
+    product: 
     note: 
   - cation: 1
     anion: 0
     solubility: 0
+    product: 
     note: 
   - cation: 1
     anion: 1
     solubility: 1
+    product: 
     note: 
   - cation: 1
     anion: 2
     solubility: 1
+    product: 
     note: 
   - cation: 1
     anion: 3
     solubility: 0
+    product: 
     note: 
   - cation: 2
     anion: 0
     solubility: 0
+    product: 
     note: 
   - cation: 2
     anion: 1
     solubility: 0
+    product: 
     note: 
   - cation: 2
     anion: 2
     solubility: 1
+    product: 
     note: 
   - cation: 2
     anion: 3
     solubility: 1
+    product: 
     note: 
   - cation: 3
     anion: 0
     solubility: 0
+    product: 
     note: 
   - cation: 3
     anion: 1
     solubility: 0
+    product: 
     note: 
   - cation: 3
     anion: 2
     solubility: 1
+    product: 
     note: 
   - cation: 3
     anion: 3
     solubility: 1
+    product: 
     note: 
   - cation: 4
     anion: 0
     solubility: 0
+    product: 
     note: 
   - cation: 4
     anion: 1
     solubility: 0
+    product: 
     note: 
   - cation: 4
     anion: 2
     solubility: 1
+    product: 
     note: 
   - cation: 4
     anion: 3
     solubility: 1
+    product: 
     note: 
   - cation: 0
     anion: 4
     solubility: 0
+    product: 
     note: 
   - cation: 1
     anion: 4
     solubility: 1
+    product: 
     note: 
   - cation: 2
     anion: 4
     solubility: 1
+    product: 
     note: 
   - cation: 4
     anion: 4
     solubility: 1
+    product: 
     note: 
   - cation: 5
     anion: 4
     solubility: 1
+    product: 
     note: 
   - cation: 5
     anion: 3
     solubility: 1
+    product: 
     note: 
   - cation: 5
     anion: 2
     solubility: 0
+    product: 
     note: 
   - cation: 5
     anion: 1
     solubility: 1
+    product: 
     note: 
   - cation: 5
     anion: 0
     solubility: 1
+    product: 
+    note: 
+  - cation: 10
+    anion: 2
+    solubility: 0
+    product: 
+    note: 
+  - cation: 10
+    anion: 0
+    solubility: 0
+    product: 
+    note: 
+  - cation: 10
+    anion: 3
+    solubility: 0
+    product: 
+    note: 
+  - cation: 10
+    anion: 1
+    solubility: 1
+    product: 
     note: 
   solubleMultiplier: 2.5
   insolubleMultiplier: 0.5

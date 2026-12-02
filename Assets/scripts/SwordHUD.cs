@@ -61,7 +61,7 @@ public class SwordHUD : MonoBehaviour
         switch (anion)
         {
             case IonAnion.S2:   return "S<sup>2-</sup>";
-            case IonAnion.OH:   return "OH<sup>-</sup>";
+            case IonAnion.OH:   return " ";
             case IonAnion.F:    return " ";
             case IonAnion.C2O4: return " ";
             default:            return anion.ToString();
