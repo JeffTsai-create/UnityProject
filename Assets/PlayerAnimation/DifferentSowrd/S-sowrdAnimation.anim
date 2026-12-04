@@ -22,21 +22,21 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -5783086745047489838, guid: 70bc473a9e2694c1498320bfee5fdcec, type: 3}
-    - time: 0.1
+    - time: 0.083333336
       value: {fileID: 3870272170345027733, guid: 0671fd45ea7334c109abd41814e18cc5, type: 3}
-    - time: 0.21666667
+    - time: 0.18333334
       value: {fileID: 2259389334679449676, guid: 169b8f102902e4d299018aac8da58892, type: 3}
-    - time: 0.31666666
+    - time: 0.28333333
       value: {fileID: -89103645801623240, guid: 37c02151e6fc1440491a2bfcdb6771a8, type: 3}
-    - time: 0.43333334
+    - time: 0.38333333
       value: {fileID: -7457312055044488971, guid: b2262d349574343d6a9655c69fedb2ec, type: 3}
-    - time: 0.53333336
+    - time: 0.46666667
       value: {fileID: -6475012165416416620, guid: 6c82f9774dc6044f3a545271afaa5087, type: 3}
-    - time: 0.6333333
+    - time: 0.56666666
       value: {fileID: -8111146570451891425, guid: afb491461166d43a492e0a71c3cee5c3, type: 3}
-    - time: 0.75
+    - time: 0.6666667
       value: {fileID: 2584229139531987573, guid: 5a061836dda0f48769dcd160bbc6d3f2, type: 3}
-    - time: 0.85
+    - time: 0.75
       value: {fileID: -6539538221175791773, guid: f6b515d34a8f54a9faab807008638b14, type: 3}
     attribute: m_Sprite
     path: 
@@ -75,7 +75,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.8666667
+    m_StopTime: 0.76666665
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -95,14 +95,14 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.53333336
+  - time: 0.46666667
     functionName: DealDamage
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.85
+  - time: 0.75
     functionName: finishAttacking
     data: 
     objectReferenceParameter: {fileID: 0}

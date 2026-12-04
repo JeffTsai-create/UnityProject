@@ -6,11 +6,6 @@ public class Player_Combat : MonoBehaviour
     public Transform attackPoint;
     public float attackRange = 1f;
     public LayerMask enemyLayer;
-    public float cooldown = 1f;
-
-    [Header("傷害")]
-    [Tooltip("基礎傷害，建議 4 以上，倍率套用後差異才明顯")]
-    public int attackDamage = 4;
 
     [Header("離子系統")]
     public SwordInventory inventory;
@@ -23,8 +18,12 @@ public class Player_Combat : MonoBehaviour
 
     [Header("傷害數字")]
     public DamagePopup damagePopupPrefab;
+    public Color solubleColor = new Color(0.3f, 1f, 0.4f);      // 一般易溶：綠色
     public Color insolubleColor = new Color(0.7f, 0.7f, 0.7f);  // 難溶：灰色
-    public Color critColor = new Color(1f, 0.85f, 0.1f);        // 暴擊（易溶）：金黃色
+    public Color critColor = new Color(1f, 0.85f, 0.1f);        // 暴擊（用對的劍）：金黃色
+
+    // 沒有裝備劍時的備用數值
+    private const int FallbackDamage = 4;
 
     private AnimatorOverrideController overrideCtrl;
     private float timer;
@@ -59,7 +58,7 @@ public class Player_Combat : MonoBehaviour
 
     private void Update()
     {
-        if (timer > 0) timer -= Time.deltaTime;
+        if (timer > 0f) timer -= Time.deltaTime;
         HandleSwitchInput();
     }
 
@@ -92,19 +91,24 @@ public class Player_Combat : MonoBehaviour
     }
 
     // ---------- 攻擊 ----------
+    /// <summary>攻擊輸入呼叫這個函式，冷卻時間依目前的劍決定</summary>
     public void Attack()
     {
-        if (timer <= 0 && inventory != null && inventory.CurrentSword != null)
-        {
-            animator.SetBool("isAttacking", true);
-            timer = cooldown;
-        }
+        SwordData sword = inventory != null ? inventory.CurrentSword : null;
+        if (sword == null) return;
+
+        // 冷卻中或上一下動畫還沒結束，都不能攻擊
+        if (timer > 0f || IsAttacking) return;
+
+        animator.SetBool("isAttacking", true);
+        timer = sword.cooldown;
     }
 
     /// <summary>揮劍動畫的「命中幀」Animation Event 呼叫</summary>
     public void DealDamage()
     {
-        if (attackPoint == null || inventory == null || inventory.CurrentSword == null) return;
+        SwordData sword = inventory != null ? inventory.CurrentSword : null;
+        if (attackPoint == null || sword == null) return;
 
         Collider2D[] enemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
 
@@ -117,8 +121,8 @@ public class Player_Combat : MonoBehaviour
 
             Enemy_Ion enemyIon = enemy.GetComponentInParent<Enemy_Ion>();
 
-            // 溶解判定同時決定傷害與是否暴擊
-            int damage = CalculateDamage(enemyIon, out Solubility sol);
+            // 這把劍的基礎傷害 × 溶解倍率
+            int damage = CalculateDamage(enemyIon, sword, out Solubility sol);
 
             // 暴擊 = 用對的劍（易溶）
             bool crit = sol == Solubility.Soluble;
@@ -136,19 +140,19 @@ public class Player_Combat : MonoBehaviour
     }
 
     // ---------- 離子傷害 ----------
-    private int CalculateDamage(Enemy_Ion enemyIon, out Solubility sol)
+    private int CalculateDamage(Enemy_Ion enemyIon, SwordData sword, out Solubility sol)
     {
         sol = Solubility.Insoluble;
+        int baseDamage = sword.damage;
 
         if (enemyIon == null || reactionTable == null)
-            return attackDamage;
+            return baseDamage;
 
-        IonAnion swordAnion = inventory.CurrentSword.anion;
-        sol = reactionTable.GetSolubility(enemyIon.cation, swordAnion);
+        sol = reactionTable.GetSolubility(enemyIon.cation, sword.anion);
         float multiplier = reactionTable.GetMultiplier(sol);
 
-        int damage = Mathf.Max(1, Mathf.RoundToInt(attackDamage * multiplier));
-        Debug.Log($"[溶解] {enemyIon.cation} + {swordAnion} → {sol}，傷害 {damage}");
+        int damage = Mathf.Max(1, Mathf.RoundToInt(baseDamage * multiplier));
+        Debug.Log($"[溶解] {enemyIon.cation} + {sword.anion} → {sol}，{sword.swordName} 傷害 {damage}");
         return damage;
     }
 
@@ -157,10 +161,10 @@ public class Player_Combat : MonoBehaviour
     {
         if (damagePopupPrefab == null) return;
 
-        Vector3 spawnPos = enemyPos + new Vector3(Random.Range(-0.2f, 0.2f), 1.2f, 0f);
+        Vector3 spawnPos = enemyPos + new Vector3(Random.Range(-0.2f, 0.2f), 0.8f, -1f);
 
-        // 暴擊（易溶）用金黃色，難溶用灰色
         Color color = crit ? critColor : insolubleColor;
+        if (!crit && sol == Solubility.Soluble) color = solubleColor;
 
         DamagePopup popup = Instantiate(damagePopupPrefab, spawnPos, Quaternion.identity);
         popup.Setup(damage, color, crit);

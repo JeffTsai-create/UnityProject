@@ -15,6 +15,8 @@ MonoBehaviour:
   swordId: C2O4_SWORD
   swordName: "\u8349\u9178\u6839\u528D"
   anion: 3
+  damage: 3
+  cooldown: 1
   playerSprite: {fileID: 0}
   icon: {fileID: 6096644046843061508, guid: 7c607cd0dfd1c4a9c86d22f18cd36548, type: 3}
   swingClip: {fileID: 7400000, guid: f7479f4605c354148bbac1d62495eac9, type: 2}

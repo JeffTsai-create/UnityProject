@@ -1,19 +1,39 @@
 using UnityEngine;
 using System.Collections;
+
 public class PlayerController : MonoBehaviour
 {
+    [Header("移動")]
     public float speed = 5f;
-    private Rigidbody2D rb;
-    private Vector2 movement;
-    public int FacingDirection=1;
+    public int FacingDirection = 1;
+
+    [Header("參考")]
     public Animator animator;
     public Player_Combat playerCombat;
-    private SpriteRenderer spriteRenderer;
-    private bool isKnockedBack = false;
     public Transform attackPoint;
+
+    [Header("翻滾")]
+    public float rollSpeed = 10f;
+    [Tooltip("翻滾結束後的冷卻時間（秒）")]
+    public float rollCooldown = 0.6f;
+    [Tooltip("保險時間：若 Animation Event 沒有觸發，最多翻滾這麼久就會強制結束")]
+    public float rollMaxTime = 0.6f;
+    public KeyCode rollKey = KeyCode.R;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
+    private Vector2 movement;
+    private Vector2 lastDir = Vector2.down;
+
+    private bool isKnockedBack = false;
+
+    private bool isRolling;
+    private Vector2 rollDir;
+    private float rollTimer;
+    private float rollCooldownTimer;
+
     void Start()
     {
-        // 程式執行時自動抓取物件上的 Rigidbody 2D 元件
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -21,21 +41,41 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // 如果正在被擊退，直接 return，暫停玩家的移動控制
+        // 被擊退時暫停所有控制
         if (isKnockedBack) return;
+
+        // 冷卻計時
+        if (rollCooldownTimer > 0) rollCooldownTimer -= Time.deltaTime;
+
+        // ----- 讀取移動輸入 -----
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
+
+        // 記住最後的移動方向（翻滾沒按方向時使用）
+        if (movement.sqrMagnitude > 0.01f)
+            lastDir = movement.normalized;
 
         animator.SetFloat("movement.x", movement.x);
         animator.SetFloat("movement.y", movement.y);
         animator.SetFloat("Speed", movement.magnitude);
+
+        // ----- 翻滾 -----
+        HandleRoll();
+
+        // 翻滾中不處理面向與攻擊
+        if (isRolling)
+        {
+            UpdateSpriteFlip(false, false);
+            return;
+        }
 
         // 記住最後面向
         if (movement.x > 0)
             FacingDirection = 1;
         else if (movement.x < 0)
             FacingDirection = -1;
-            // --- 新增：讓 attackPoint 跟著 FacingDirection 左右切換 ---
+
+        // 讓 attackPoint 跟著面向左右切換
         if (attackPoint != null)
         {
             Vector3 pos = attackPoint.localPosition;
@@ -45,68 +85,124 @@ public class PlayerController : MonoBehaviour
 
         bool isRunning = movement.sqrMagnitude > 0.01f;
 
-        // 判斷目前是否正在播放揮劍動畫（請把 "Attack" 改成你 Animator 裡揮劍狀態的名稱）
+        // 判斷目前是否正在播放揮劍動畫
         bool isAttacking = animator.GetCurrentAnimatorStateInfo(0).IsName("sowrdAnimation");
 
         UpdateSpriteFlip(isRunning, isAttacking);
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        // 攻擊
+        if (Input.GetKeyDown(KeyCode.Space) && playerCombat != null)
         {
             playerCombat.Attack();
         }
-}
-
-// 依照「目前播放的動畫」決定翻轉方式
-// Idle、Attack 素材原本朝右；Run 素材原本朝左
-void UpdateSpriteFlip(bool isRunning, bool isAttacking)
-{
-    if (isRunning && !isAttacking)
-    {
-    // Run：原本朝左，面向右(1)時才翻轉
-        spriteRenderer.flipX = FacingDirection == 1;
     }
-    else
+
+    // ---------- 翻滾 ----------
+    private void HandleRoll()
     {
-        // Idle / Attack：原本朝右，面向左(-1)時才翻轉
-        spriteRenderer.flipX = FacingDirection == -1;
+        if (isRolling)
+        {
+            rollTimer -= Time.deltaTime;
+            if (rollTimer <= 0f) EndRoll();   // 保險機制
+            return;
+        }
+
+        bool canRoll = Input.GetKeyDown(rollKey)
+                    && rollCooldownTimer <= 0f
+                    && !animator.GetBool("isAttacking");
+
+        if (canRoll) StartRoll();
     }
-}   
 
+    private void StartRoll()
+    {
+        Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
+        // 有按方向就往那個方向翻，沒按就往最後移動的方向翻
+        rollDir = input.sqrMagnitude > 0.01f ? input.normalized : lastDir;
 
+        // 翻滾方向同步面向
+        if (rollDir.x > 0.1f) FacingDirection = 1;
+        else if (rollDir.x < -0.1f) FacingDirection = -1;
+
+        isRolling = true;
+        rollTimer = rollMaxTime;
+
+        animator.SetTrigger("Roll");
+        animator.SetBool("isRolling", true);
+    }
+
+    /// <summary>PlayerFlip 最後一幀的 Animation Event 呼叫，也會由保險機制呼叫</summary>
+    public void EndRoll()
+    {
+        if (!isRolling) return;
+
+        isRolling = false;
+        rollCooldownTimer = rollCooldown;
+        animator.SetBool("isRolling", false);
+    }
+
+    // ---------- 面向與翻轉 ----------
+    // 依照目前狀態決定 SpriteRenderer 的翻轉
+    // Idle、Attack 素材原本朝右；Run 素材原本朝左
+    void UpdateSpriteFlip(bool isRunning, bool isAttacking)
+    {
+        if (spriteRenderer == null) return;
+
+        if (isRolling)
+        {
+            // 翻滾素材的方向若與 Idle 相同，就用 Idle 的規則
+            spriteRenderer.flipX = FacingDirection == -1;
+            return;
+        }
+
+        if (isRunning && !isAttacking)
+        {
+            // Run：原本朝左，面向右(1)時才翻轉
+            spriteRenderer.flipX = FacingDirection == 1;
+        }
+        else
+        {
+            // Idle / Attack：原本朝右，面向左(-1)時才翻轉
+            spriteRenderer.flipX = FacingDirection == -1;
+        }
+    }
+
+    // ---------- 物理移動 ----------
     void FixedUpdate()
     {
         if (isKnockedBack) return;
-        rb.linearVelocity = movement.normalized * speed;
-        // 新增：如果正在被擊退，不要執行一般移動，否則會覆蓋掉擊退力道
-        
 
+        if (isRolling)
+        {
+            // 翻滾時使用翻滾速度，忽略一般移動輸入
+            rb.linearVelocity = rollDir * rollSpeed;
+            return;
+        }
+
+        rb.linearVelocity = movement.normalized * speed;
     }
+
+    // ---------- 擊退 ----------
     public void ApplyKnockback(Transform attackerTransform, float knockbackForce, float knockbackDuration)
     {
         StartCoroutine(KnockbackRoutine(attackerTransform, knockbackForce, knockbackDuration));
     }
+
     private IEnumerator KnockbackRoutine(Transform attackerTransform, float force, float duration)
     {
         isKnockedBack = true;
 
+        // 擊退中若正在翻滾，直接結束翻滾，避免狀態卡住
+        if (isRolling) EndRoll();
 
-        // 計算擊退方向：玩家座標減去敵人座標 = 遠離敵人的方向
+        // 玩家座標減去敵人座標 = 遠離敵人的方向
         Vector2 knockbackDirection = (transform.position - attackerTransform.position).normalized;
-
-
-        // 給予瞬間的擊退速度
         rb.linearVelocity = knockbackDirection * force;
 
-
-        // 等待擊退時間結束
         yield return new WaitForSeconds(duration);
 
-
-        // 恢復正常狀態，把速度歸零避免滑行
         rb.linearVelocity = Vector2.zero;
         isKnockedBack = false;
     }
-
-
 }

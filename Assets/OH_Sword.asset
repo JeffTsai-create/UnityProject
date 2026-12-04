@@ -15,6 +15,8 @@ MonoBehaviour:
   swordId: OH_SWORD
   swordName: "\u6C2B\u6C27\u6839\u528D"
   anion: 1
+  damage: 20
+  cooldown: 1
   playerSprite: {fileID: 0}
   icon: {fileID: 7976770960810704395, guid: 14ef304a21d814c9fa7085dea3ec6863, type: 3}
   swingClip: {fileID: 7400000, guid: 08a2ca70b7def4fc78438df5b0c9b12f, type: 2}

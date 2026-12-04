@@ -15,6 +15,8 @@ MonoBehaviour:
   swordId: F_SWORD
   swordName: "\u6C1F\u528D"
   anion: 2
+  damage: 2
+  cooldown: 0.3
   playerSprite: {fileID: 0}
   icon: {fileID: -5331362102138646140, guid: f1db9ecbb41e84b2e9834805993deb9e, type: 3}
   swingClip: {fileID: 7400000, guid: 53b25605aab9d48e981c74da22e4f251, type: 2}

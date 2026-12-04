@@ -70,7 +70,8 @@ public class Enemy_Health : MonoBehaviour
 
         Enemy_Drop drop = GetComponent<Enemy_Drop>();
         if (drop != null) drop.DropSword();
-
+        Enemy_KeyDrop keyDrop = GetComponent<Enemy_KeyDrop>();
+        if (keyDrop != null) keyDrop.DropKeys();
         Destroy(gameObject);
     }
 }
