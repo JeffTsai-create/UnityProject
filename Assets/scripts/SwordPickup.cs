@@ -13,7 +13,7 @@ public class SwordPickup : MonoBehaviour
     {
         // 掉落生成時沒有指定 Inventory，就自動尋找場景中的那一個
         if (inventory == null)
-            inventory = FindFirstObjectByType<SwordInventory>();
+            inventory = FindAnyObjectByType<SwordInventory>();
 
         // 依 SwordData 自動換成對應的劍圖示
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
