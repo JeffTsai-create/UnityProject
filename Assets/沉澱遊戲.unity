@@ -84479,7 +84479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 740d36630f6674f13bce6a6a89fa51c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 7.5
+  speed: 10
   FacingDirection: 1
   animator: {fileID: 1722047587}
   playerCombat: {fileID: 1722047592}
@@ -84568,6 +84568,9 @@ MonoBehaviour:
   reactionTable: {fileID: 11400000, guid: 79c186f16bb4fe742bc7a1a713300bb1, type: 2}
   animator: {fileID: 1722047587}
   defaultSwingClip: {fileID: 7400000, guid: d6ed9215f5aef4dfcb22a8a2a453d616, type: 2}
+  damagePopupPrefab: {fileID: 756424147275097059, guid: fae555bf60f7ac049b67f3800e8c958b, type: 3}
+  insolubleColor: {r: 1, g: 1, b: 1, a: 1}
+  critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
 --- !u!1 &1922079030
 GameObject:
   m_ObjectHideFlags: 0

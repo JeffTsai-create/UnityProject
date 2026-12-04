@@ -614,8 +614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae4292d591db4ff45a390b2a4b68cdc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
-  damage: 4
-  knockbackForce: 10
+  damage: 5
+  knockbackForce: 15
   knockbackDuration: 0.2
 --- !u!114 &4230348180628204072
 MonoBehaviour:

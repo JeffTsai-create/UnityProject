@@ -374,8 +374,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.16509247, y: -0.03668785}
-  m_Radius: 4.5273666
+  m_Offset: {x: 0.03975916, y: -0.03668785}
+  m_Radius: 2.8752322
 --- !u!50 &7134621912824112950
 Rigidbody2D:
   serializedVersion: 5
@@ -415,7 +415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae4292d591db4ff45a390b2a4b68cdc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
-  damage: 4
+  damage: 2
   knockbackForce: 10
   knockbackDuration: 0.2
 --- !u!114 &5238145881758945050

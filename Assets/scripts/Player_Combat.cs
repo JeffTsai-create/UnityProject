@@ -21,6 +21,11 @@ public class Player_Combat : MonoBehaviour
     [Tooltip("Animator 攻擊狀態目前使用的佔位動畫（例如 sowrdAnimation）")]
     public AnimationClip defaultSwingClip;
 
+    [Header("傷害數字")]
+    public DamagePopup damagePopupPrefab;
+    public Color insolubleColor = new Color(0.7f, 0.7f, 0.7f);  // 難溶：灰色
+    public Color critColor = new Color(1f, 0.85f, 0.1f);        // 暴擊（易溶）：金黃色
+
     private AnimatorOverrideController overrideCtrl;
     private float timer;
 
@@ -29,7 +34,6 @@ public class Player_Combat : MonoBehaviour
         if (animator == null)
             animator = GetComponent<Animator>();
 
-        // 以目前的 Controller 建立 Override，之後可以替換攻擊動畫
         if (animator.runtimeAnimatorController != null)
         {
             overrideCtrl = new AnimatorOverrideController(animator.runtimeAnimatorController);
@@ -49,7 +53,6 @@ public class Player_Combat : MonoBehaviour
 
     private void Start()
     {
-        // 若劍已在 SwordInventory.Start 裝備，這裡補套一次動畫
         if (inventory != null && inventory.CurrentSword != null)
             ApplySword(inventory.CurrentSword);
     }
@@ -80,7 +83,6 @@ public class Player_Combat : MonoBehaviour
 
     private bool IsAttacking => animator.GetBool("isAttacking");
 
-    /// <summary>切換劍時，替換攻擊狀態使用的動畫</summary>
     private void ApplySword(SwordData sword)
     {
         if (overrideCtrl == null || sword == null) return;
@@ -90,7 +92,6 @@ public class Player_Combat : MonoBehaviour
     }
 
     // ---------- 攻擊 ----------
-    /// <summary>攻擊輸入呼叫這個函式</summary>
     public void Attack()
     {
         if (timer <= 0 && inventory != null && inventory.CurrentSword != null)
@@ -115,10 +116,16 @@ public class Player_Combat : MonoBehaviour
             if (enemyHealth == null) continue;
 
             Enemy_Ion enemyIon = enemy.GetComponentInParent<Enemy_Ion>();
-            int damage = CalculateDamage(enemyIon);
 
-            // 只扣血，與打擊次數無關
+            // 溶解判定同時決定傷害與是否暴擊
+            int damage = CalculateDamage(enemyIon, out Solubility sol);
+
+            // 暴擊 = 用對的劍（易溶）
+            bool crit = sol == Solubility.Soluble;
+
             enemyHealth.ChangeHealth(-damage);
+
+            SpawnDamagePopup(enemy.transform.position, damage, sol, crit);
         }
     }
 
@@ -129,19 +136,34 @@ public class Player_Combat : MonoBehaviour
     }
 
     // ---------- 離子傷害 ----------
-    private int CalculateDamage(Enemy_Ion enemyIon)
+    private int CalculateDamage(Enemy_Ion enemyIon, out Solubility sol)
     {
+        sol = Solubility.Insoluble;
+
         if (enemyIon == null || reactionTable == null)
             return attackDamage;
 
-        // 每次都讀取「目前」的劍，切換後克制關係立即改變
         IonAnion swordAnion = inventory.CurrentSword.anion;
-        Solubility sol = reactionTable.GetSolubility(enemyIon.cation, swordAnion);
+        sol = reactionTable.GetSolubility(enemyIon.cation, swordAnion);
         float multiplier = reactionTable.GetMultiplier(sol);
 
         int damage = Mathf.Max(1, Mathf.RoundToInt(attackDamage * multiplier));
         Debug.Log($"[溶解] {enemyIon.cation} + {swordAnion} → {sol}，傷害 {damage}");
         return damage;
+    }
+
+    // ---------- 傷害數字 ----------
+    private void SpawnDamagePopup(Vector3 enemyPos, int damage, Solubility sol, bool crit)
+    {
+        if (damagePopupPrefab == null) return;
+
+        Vector3 spawnPos = enemyPos + new Vector3(Random.Range(-0.2f, 0.2f), 1.2f, 0f);
+
+        // 暴擊（易溶）用金黃色，難溶用灰色
+        Color color = crit ? critColor : insolubleColor;
+
+        DamagePopup popup = Instantiate(damagePopupPrefab, spawnPos, Quaternion.identity);
+        popup.Setup(damage, color, crit);
     }
 
     private void OnDrawGizmosSelected()
