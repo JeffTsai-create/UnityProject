@@ -7,9 +7,9 @@ public class Enemy_Health : MonoBehaviour
     public int maxHealth = 10;
     public Slider slider;
 
-    [Tooltip("血條顏色：滿血時的顏色")]
+    [Tooltip("滿血時的血條顏色")]
     public Color fullColor = Color.green;
-    [Tooltip("血條顏色：快沒血時的顏色")]
+    [Tooltip("快沒血時的血條顏色")]
     public Color lowColor = Color.red;
 
     private Image fillImage;
@@ -17,7 +17,6 @@ public class Enemy_Health : MonoBehaviour
 
     private void Start()
     {
-        // 自動抓取子物件中的血條，Prefab 不需要手動拖參照
         if (slider == null)
             slider = GetComponentInChildren<Slider>(true);
 
@@ -43,12 +42,9 @@ public class Enemy_Health : MonoBehaviour
         UpdateBar();
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
-    /// <summary>更新血條長度與顏色</summary>
     private void UpdateBar()
     {
         if (slider != null)
@@ -68,10 +64,14 @@ public class Enemy_Health : MonoBehaviour
     {
         isDead = true;
 
+        // 掉落劍（沒有 Enemy_Drop 就跳過）
         Enemy_Drop drop = GetComponent<Enemy_Drop>();
         if (drop != null) drop.DropSword();
+
+        // 掉落鑰匙（沒有 Enemy_KeyDrop 就跳過）
         Enemy_KeyDrop keyDrop = GetComponent<Enemy_KeyDrop>();
         if (keyDrop != null) keyDrop.DropKeys();
+
         Destroy(gameObject);
     }
 }

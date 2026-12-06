@@ -21,6 +21,8 @@ public class Enemy_KeyDrop : MonoBehaviour
     /// <summary>敵人死亡時由 Enemy_Health 呼叫</summary>
     public void DropKeys()
     {
+        Debug.Log($"[掉落檢查] {name} DropKeys 被呼叫，Pickup={pickupPrefab}, Drops數={drops.Count}");
+
         if (hasDropped) return;
         hasDropped = true;
 

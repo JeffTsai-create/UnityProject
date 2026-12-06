@@ -108,6 +108,8 @@ GameObject:
   - component: {fileID: 2895322703257545059}
   - component: {fileID: 2208794870070614739}
   - component: {fileID: 1635572969897400951}
+  - component: {fileID: 2931914621388468300}
+  - component: {fileID: 2751465817237013090}
   m_Layer: 6
   m_Name: Slime_H+ (1)_0
   m_TagString: Untagged
@@ -392,6 +394,39 @@ MonoBehaviour:
   cation: 0
   ionLabel: {fileID: 8846674603544309659}
   showEnglishName: 0
+--- !u!114 &2931914621388468300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749686719370747591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac597c907d844f13bbd7dc391cede37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_KeyDrop
+  pickupPrefab: {fileID: 7678971312360831466, guid: bec59701350d64d62905191e03562db8, type: 3}
+  drops:
+  - key: {fileID: 11400000, guid: 01106f157903245b18d35bed226e1ec1, type: 2}
+    chance: 0.3
+  - key: {fileID: 11400000, guid: b37339e8699bd48c09aee0dfe22772a4, type: 2}
+    chance: 0.1
+  - key: {fileID: 11400000, guid: 43cfd50228ff84f99914573356057f36, type: 2}
+    chance: 0.05
+--- !u!114 &2751465817237013090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749686719370747591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4780f887353f47a386093ec0e67e2b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerKeys
+  cycleKey: 102
 --- !u!1 &1215084782217466468
 GameObject:
   m_ObjectHideFlags: 0
