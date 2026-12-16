@@ -19,7 +19,12 @@ public class PlayerController : MonoBehaviour
     [Tooltip("保險時間：若 Animation Event 沒有觸發，最多翻滾這麼久就會強制結束")]
     public float rollMaxTime = 0.6f;
     public KeyCode rollKey = KeyCode.R;
+    [Header("翻滾碰撞")]
+    [Tooltip("敵人所在的 Layer 名稱，需與 Tags and Layers 一致")]
+    public string enemyLayerName = "Enemy";
 
+    private int playerLayer = -1;
+    private int enemyLayer = -1;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Vector2 movement;
@@ -39,6 +44,10 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        playerLayer = gameObject.layer;
+        enemyLayer = LayerMask.NameToLayer(enemyLayerName);
+        if (enemyLayer == -1)
+            Debug.LogWarning($"[PlayerController] 找不到 Layer「{enemyLayerName}」，翻滾無法忽略敵人碰撞");
     }
 
     void Update()
@@ -132,13 +141,14 @@ public class PlayerController : MonoBehaviour
 
         animator.SetTrigger("Roll");
         animator.SetBool("isRolling", true);
+        SetEnemyCollision(false);   // 翻滾中忽略與敵人的碰撞
     }
 
     /// <summary>PlayerFlip 最後一幀的 Animation Event 呼叫，也會由保險機制呼叫</summary>
     public void EndRoll()
     {
         if (!isRolling) return;
-
+        SetEnemyCollision(true);    // 翻滾結束，恢復碰撞
         isRolling = false;
         rollCooldownTimer = rollCooldown;
         animator.SetBool("isRolling", false);
@@ -193,5 +203,18 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = Vector2.zero;
         isKnockedBack = false;
+    }
+    private void SetEnemyCollision(bool enableCollision)
+    {
+        if (enemyLayer < 0) return;
+
+        // Ignore = true 表示忽略碰撞，所以要取反
+        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, !enableCollision);
+    }
+
+    // 角色被停用（例如死亡）時，確保碰撞恢復，避免之後的場景異常
+    void OnDisable()
+    {
+        SetEnemyCollision(true);
     }
 }
