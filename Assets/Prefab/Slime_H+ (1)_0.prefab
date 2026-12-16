@@ -412,8 +412,8 @@ MonoBehaviour:
     chance: 0.3
   - key: {fileID: 11400000, guid: b37339e8699bd48c09aee0dfe22772a4, type: 2}
     chance: 0.1
-  - key: {fileID: 11400000, guid: 43cfd50228ff84f99914573356057f36, type: 2}
-    chance: 0.05
+  - key: {fileID: 11400000, guid: 404b8bc329b4f477090659b054047afb, type: 2}
+    chance: 0.5
 --- !u!114 &2751465817237013090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -651,8 +651,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4294964145
+  m_fontColor: {r: 0.6933962, g: 0.95466286, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
