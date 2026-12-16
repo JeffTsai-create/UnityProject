@@ -149,23 +149,8 @@ public class PlayerController : MonoBehaviour
     {
         if (spriteRenderer == null) return;
 
-        if (isRolling)
-        {
-            // 翻滾素材的方向若與 Idle 相同，就用 Idle 的規則
-            spriteRenderer.flipX = FacingDirection == -1;
-            return;
-        }
-
-        if (isRunning && !isAttacking)
-        {
-            // Run：原本朝左，面向右(1)時才翻轉
-            spriteRenderer.flipX = FacingDirection == 1;
-        }
-        else
-        {
-            // Idle / Attack：原本朝右，面向左(-1)時才翻轉
-            spriteRenderer.flipX = FacingDirection == -1;
-        }
+        // 所有素材都朝右，面向左(-1)時才翻轉
+        spriteRenderer.flipX = FacingDirection == -1;
     }
 
     // ---------- 物理移動 ----------
