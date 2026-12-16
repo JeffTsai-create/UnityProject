@@ -28,6 +28,8 @@ public class PlayerController : MonoBehaviour
     private bool isKnockedBack = false;
 
     private bool isRolling;
+    // 翻滾期間為無敵狀態
+    public bool IsInvincible => isRolling;
     private Vector2 rollDir;
     private float rollTimer;
     private float rollCooldownTimer;
@@ -171,6 +173,8 @@ public class PlayerController : MonoBehaviour
     // ---------- 擊退 ----------
     public void ApplyKnockback(Transform attackerTransform, float knockbackForce, float knockbackDuration)
     {
+        // 翻滾中不接受擊退
+        if (IsInvincible) return;
         StartCoroutine(KnockbackRoutine(attackerTransform, knockbackForce, knockbackDuration));
     }
 
