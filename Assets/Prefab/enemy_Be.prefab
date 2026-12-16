@@ -215,7 +215,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.75, y: 0.19, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9143593176528671562}
@@ -374,8 +374,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03975916, y: -0.03668785}
-  m_Radius: 2.8752322
+  m_Offset: {x: -0.020234426, y: -0.03668785}
+  m_Radius: 4.8306184
 --- !u!50 &7134621912824112950
 Rigidbody2D:
   serializedVersion: 5
@@ -415,8 +415,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae4292d591db4ff45a390b2a4b68cdc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
-  damage: 3
-  knockbackForce: 10
+  damage: 1
+  knockbackForce: 20
   knockbackDuration: 0.2
 --- !u!114 &5238145881758945050
 MonoBehaviour:
@@ -447,8 +447,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d4fc6b10d9b244ab2d97e92f5a4680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_RollMovement
-  lungeSpeed: 20
-  lungeDuration: 0.3
+  lungeSpeed: 15
+  lungeDuration: 0.25
   waitDuration: 2
 --- !u!114 &5797973542159064380
 MonoBehaviour:
