@@ -679,9 +679,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d4fc6b10d9b244ab2d97e92f5a4680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_RollMovement
-  lungeSpeed: 12
-  lungeDuration: 0.6
-  waitDuration: 1.5
+  lungeSpeed: 5
+  lungeDuration: 2
+  waitDuration: 4
 --- !u!114 &1127072705789046504
 MonoBehaviour:
   m_ObjectHideFlags: 0

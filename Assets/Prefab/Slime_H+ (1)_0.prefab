@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
   damage: 1
-  knockbackForce: 5
+  knockbackForce: 8
   knockbackDuration: 0.1
 --- !u!58 &8621745240068521323
 CircleCollider2D:

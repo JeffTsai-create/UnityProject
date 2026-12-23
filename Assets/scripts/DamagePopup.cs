@@ -35,8 +35,15 @@ public class DamagePopup : MonoBehaviour
         baseScale = transform.localScale;
     }
 
-    /// <summary>由 Player_Combat 生成後呼叫</summary>
+    /// <summary>由 Player_Combat 生成後呼叫（敵人傷害，顯示 -數字）</summary>
     public void Setup(int damage, Color color, bool crit = false)
+    {
+        string content = crit ? $"-{damage}{critSuffix}" : $"-{damage}";
+        SetupText(content, color, crit);
+    }
+
+    /// <summary>顯示任意文字，例如 MISS、+3</summary>
+    public void SetupText(string content, Color color, bool crit = false)
     {
         if (text == null) text = GetComponentInChildren<TMP_Text>(true);
 
@@ -45,14 +52,14 @@ public class DamagePopup : MonoBehaviour
 
         if (text != null)
         {
-            text.text = crit ? $"-{damage}{critSuffix}" : $"-{damage}";
+            text.text = content;
             text.color = baseColor;
             text.fontStyle = crit ? FontStyles.Bold : FontStyles.Normal;
         }
 
         if (crit)
         {
-            // 暴擊：字體與縮放都放大，並開始彈跳
+            // 暴擊：放大並開始彈跳
             transform.localScale = baseScale * critScale;
             punchTimer = punchDuration;
         }
