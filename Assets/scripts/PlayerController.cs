@@ -22,7 +22,16 @@ public class PlayerController : MonoBehaviour
     [Header("翻滾碰撞")]
     [Tooltip("敵人所在的 Layer 名稱，需與 Tags and Layers 一致")]
     public string enemyLayerName = "Enemy";
+    [Header("喝藥水")]
+    public KeyCode drinkKey = KeyCode.H;
+    public int healAmount = 5;
+    [Tooltip("喝藥保險時間：若 Animation Event 沒有觸發，最多鎖定這麼久")]
+    public float drinkMaxTime = 1.0f;
 
+    public bool isDrinking;
+    private float drinkTimer;
+    private PlayerHealth playerHealth;
+    private PotionInventory potionInventory;    
     private int playerLayer = -1;
     private int enemyLayer = -1;
     private Rigidbody2D rb;
@@ -48,6 +57,11 @@ public class PlayerController : MonoBehaviour
         enemyLayer = LayerMask.NameToLayer(enemyLayerName);
         if (enemyLayer == -1)
             Debug.LogWarning($"[PlayerController] 找不到 Layer「{enemyLayerName}」，翻滾無法忽略敵人碰撞");
+        playerHealth = GetComponent<PlayerHealth>();
+        potionInventory = FindFirstObjectByType<PotionInventory>();
+
+    if (potionInventory == null)
+        Debug.LogWarning("[PlayerController] 場景中找不到 PotionInventory");
     }
 
     void Update()
@@ -73,8 +87,11 @@ public class PlayerController : MonoBehaviour
         // ----- 翻滾 -----
         HandleRoll();
 
-        // 翻滾中不處理面向與攻擊
-        if (isRolling)
+        // ----- 喝藥 -----
+        HandleDrink();
+
+        // 翻滾或喝藥中不處理面向與攻擊
+        if (isRolling || isDrinking)
         {
             UpdateSpriteFlip(false, false);
             return;
@@ -123,6 +140,7 @@ public class PlayerController : MonoBehaviour
                     && !animator.GetBool("isAttacking");
 
         if (canRoll) StartRoll();
+        
     }
 
     private void StartRoll()
@@ -176,7 +194,11 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = rollDir * rollSpeed;
             return;
         }
-
+        if (isDrinking)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         rb.linearVelocity = movement.normalized * speed;
     }
 
@@ -194,7 +216,7 @@ public class PlayerController : MonoBehaviour
 
         // 擊退中若正在翻滾，直接結束翻滾，避免狀態卡住
         if (isRolling) EndRoll();
-
+        if (isDrinking) EndDrink();
         // 玩家座標減去敵人座標 = 遠離敵人的方向
         Vector2 knockbackDirection = (transform.position - attackerTransform.position).normalized;
         rb.linearVelocity = knockbackDirection * force;
@@ -216,5 +238,58 @@ public class PlayerController : MonoBehaviour
     void OnDisable()
     {
         SetEnemyCollision(true);
+    }
+    // ---------- 喝藥水 ----------
+    private void HandleDrink()
+    {
+        if (isDrinking)
+        {
+            drinkTimer -= Time.deltaTime;
+            if (drinkTimer <= 0f) EndDrink();   // 保險機制
+            return;
+        }
+
+        if (!Input.GetKeyDown(drinkKey)) return;
+
+        // 翻滾中、攻擊中、已滿血、沒有藥水時都不能喝
+        bool isAttacking = animator.GetCurrentAnimatorStateInfo(0).IsName("sowrdAnimation");
+        if (isRolling || isAttacking) return;
+        if (playerHealth == null || playerHealth.IsFull) return;
+        if (potionInventory == null || potionInventory.Count <= 0)
+        {
+            Debug.Log("[藥水] 沒有藥水了");
+            return;
+        }
+
+        StartDrink();
+    }
+
+    private void StartDrink()
+    {
+        isDrinking = true;
+        drinkTimer = drinkMaxTime;
+        rb.linearVelocity = Vector2.zero;
+
+        animator.SetTrigger("Drink");
+        animator.SetBool("isDrinking", true);
+    }
+
+    /// <summary>喝藥動畫的關鍵幀呼叫（瓶子碰到嘴巴時）</summary>
+    /// <summary>喝藥動畫的關鍵幀呼叫（瓶子碰到嘴巴時）</summary>
+    public void OnDrinkEffect()
+    {
+        if (potionInventory == null || !potionInventory.TryUsePotion()) return;
+
+        if (playerHealth != null)
+            playerHealth.Heal(healAmount);
+    }
+
+    /// <summary>喝藥動畫最後一幀呼叫，也會由保險機制呼叫</summary>
+    public void EndDrink()
+    {
+        if (!isDrinking) return;
+
+        isDrinking = false;
+        animator.SetBool("isDrinking", false);
     }
 }
