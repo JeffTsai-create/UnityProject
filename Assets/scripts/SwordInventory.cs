@@ -8,8 +8,11 @@ public class SwordInventory : MonoBehaviour
     [Tooltip("遊戲中所有的劍，順序就是 Q/E 的切換順序")]
     public List<SwordData> allSwords = new List<SwordData>();
 
-    [Tooltip("一開始就擁有的劍（只在沒有存檔時生效）")]
+    [Tooltip("每次開始遊戲時一定擁有的劍")]
     public SwordData startingSword;
+
+    [Tooltip("是否保存收集進度到下次遊戲。關閉時每次開始都只有起始劍")]
+    public bool persistProgress = false;
 
     public event Action<SwordData> onSwordEquipped;   // 裝備時通知（換動畫）
     public event Action<SwordData> onSwordUnlocked;   // 撿到新劍時通知（可用來顯示提示）
@@ -23,14 +26,27 @@ public class SwordInventory : MonoBehaviour
 
     private void Start()
     {
-        LoadProgress();
+        unlocked.Clear();
+        current = null;
 
-        // 沒有存檔時，只解鎖起始劍
-        if (unlocked.Count == 0 && startingSword != null)
+        if (persistProgress)
+        {
+            LoadProgress();
+        }
+        else
+        {
+            // 不保存進度：清除舊的存檔，避免上次的劍被讀回來
+            PlayerPrefs.DeleteKey(SaveKey);
+        }
+
+        // 每次開始都一定擁有起始劍
+        if (startingSword != null && !unlocked.Contains(startingSword))
         {
             unlocked.Add(startingSword);
-            SaveProgress();
+            SortUnlocked();
         }
+
+        SaveProgress();
 
         if (unlocked.Count > 0) Equip(unlocked[0]);
     }
@@ -85,13 +101,14 @@ public class SwordInventory : MonoBehaviour
     // ---------- 存檔 ----------
     private void SaveProgress()
     {
+        if (!persistProgress) return;
+
         PlayerPrefs.SetString(SaveKey, string.Join(",", unlocked.Select(s => s.swordId)));
         PlayerPrefs.Save();
     }
 
     private void LoadProgress()
     {
-        unlocked.Clear();
         string data = PlayerPrefs.GetString(SaveKey, "");
         if (string.IsNullOrEmpty(data)) return;
 
