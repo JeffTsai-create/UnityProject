@@ -3,19 +3,35 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class SwordPickup : MonoBehaviour
 {
-    [Tooltip("這個撿劍點對應的劍，掉落時由 Enemy_Drop 自動指定")]
+    [Tooltip("這個撿劍點對應的劍，掉落時由 ChestLoot 或 Enemy_Drop 自動指定")]
     public SwordData sword;
 
     [Tooltip("留空時會自動尋找場景中的 SwordInventory")]
     public SwordInventory inventory;
 
-    private void Start()
+    private bool picked;
+
+    /// <summary>生成後由掉落來源呼叫，設定這把劍的資料與圖示</summary>
+    public void Init(SwordData data)
     {
-        // 掉落生成時沒有指定 Inventory，就自動尋找場景中的那一個
+        sword = data;
+
         if (inventory == null)
             inventory = FindAnyObjectByType<SwordInventory>();
 
-        // 依 SwordData 自動換成對應的劍圖示
+        ApplyIcon();
+    }
+
+    private void Start()
+    {
+        if (inventory == null)
+            inventory = FindAnyObjectByType<SwordInventory>();
+
+        ApplyIcon();
+    }
+
+    private void ApplyIcon()
+    {
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         if (sr != null && sword != null && sword.icon != null)
             sr.sprite = sword.icon;
@@ -23,13 +39,28 @@ public class SwordPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
-        if (inventory == null || sword == null) return;
-        Debug.Log($"[撿劍] 碰到 {other.name}，Tag: {other.tag}");
-        // 以下維持原本程式碼
+        if (picked) return;
+
+        // 用 GetComponentInParent，碰撞體在子物件上也能判斷
+        PlayerController player = other.GetComponentInParent<PlayerController>();
+        if (player == null) return;
+
+        if (sword == null)
+        {
+            Debug.LogWarning("[撿劍] 這個掉落物沒有指定 SwordData", this);
+            return;
+        }
+
+        if (inventory == null)
+        {
+            Debug.LogWarning("[撿劍] 場景中找不到 SwordInventory", this);
+            return;
+        }
+
+        picked = true;
         inventory.Unlock(sword);
-        Debug.Log($"[撿劍] 獲得 {sword.swordName}");
+        Debug.Log($"[撿劍] 獲得 {sword.swordName}", this);
+
         Destroy(gameObject);
-        
     }
 }

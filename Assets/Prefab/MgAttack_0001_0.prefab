@@ -614,7 +614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae4292d591db4ff45a390b2a4b68cdc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Combat
-  damage: 5
+  damage: 3
   knockbackForce: 15
   knockbackDuration: 0.2
 --- !u!114 &4230348180628204072
@@ -631,7 +631,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
   swordToDrop: {fileID: 11400000, guid: 429f923aae51847beb94e8cb74bebd4b, type: 2}
   pickupPrefab: {fileID: 244624294524223853, guid: 9c39305c8e63a4677ae501d3654c41d1, type: 3}
-  dropChance: 0.3
+  dropChance: 0
   inventory: {fileID: 0}
 --- !u!114 &8126958541473807063
 MonoBehaviour:
@@ -645,8 +645,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67168269c76764fa28090996a4cded4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
-  currentHealth: 26
-  maxHealth: 26
+  currentHealth: 17
+  maxHealth: 17
   slider: {fileID: 0}
   fullColor: {r: 0, g: 1, b: 0, a: 1}
   lowColor: {r: 1, g: 0, b: 0, a: 1}
@@ -679,7 +679,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_RollMovement
   lungeSpeed: 8
   lungeDuration: 1
-  waitDuration: 4
+  waitDuration: 2
 --- !u!50 &4211420486093719035
 Rigidbody2D:
   serializedVersion: 5

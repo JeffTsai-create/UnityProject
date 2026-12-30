@@ -409,6 +409,9 @@ MonoBehaviour:
   - name: HeailingPotion
     pickupPrefab: {fileID: 764234155147826106, guid: 0b3a74f86b43c4762b995a885b3147dc, type: 3}
     chance: 1
+  - name: S-sword
+    pickupPrefab: {fileID: 5768386534463505559, guid: 9c39305c8e63a4677ae501d3654c41d1, type: 3}
+    chance: 1
   dropOffset: {x: 0, y: -1}
   scatterRadius: 0.3
   dropOnlyOnce: 1

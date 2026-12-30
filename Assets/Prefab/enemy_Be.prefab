@@ -464,7 +464,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Drop
   swordToDrop: {fileID: 11400000, guid: 83558dd9e299a46b0b5a2e5159fdd546, type: 2}
   pickupPrefab: {fileID: 244624294524223853, guid: 9c39305c8e63a4677ae501d3654c41d1, type: 3}
-  dropChance: 0.1
+  dropChance: 0
   inventory: {fileID: 0}
 --- !u!114 &1223772573258595305
 MonoBehaviour:
